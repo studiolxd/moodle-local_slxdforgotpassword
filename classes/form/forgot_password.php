@@ -20,7 +20,7 @@ defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->dirroot . '/login/forgot_password_form.php');
-require_once($CFG->dirroot . '/login/lib.php'); // Moodle 4.5: forgotpassword_captcha_enabled() (lib/authlib.php from 5.0).
+require_once($CFG->dirroot . '/login/lib.php');
 
 /**
  * Moodle's forgotten password form with only the email address: no search by username.
@@ -56,7 +56,8 @@ class forgot_password extends \login_forgot_password_form {
         $mform->setType('email', PARAM_RAW_TRIMMED);
         $mform->addRule('email', get_string('required'), 'required', null, 'client');
 
-        if (forgotpassword_captcha_enabled()) {
+        // Core's reCAPTCHA in this form, from Moodle 5.0.
+        if (function_exists('forgotpassword_captcha_enabled') && forgotpassword_captcha_enabled()) {
             $mform->addElement('recaptcha', 'recaptcha_element', '');
         }
 
