@@ -20,6 +20,7 @@ defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->dirroot . '/login/forgot_password_form.php');
+require_once($CFG->dirroot . '/login/lib.php'); // Moodle 4.5: forgotpassword_captcha_enabled() (lib/authlib.php from 5.0).
 
 /**
  * Moodle's forgotten password form with only the email address: no search by username.
