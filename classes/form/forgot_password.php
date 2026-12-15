@@ -36,7 +36,7 @@ class forgot_password extends \login_forgot_password_form {
      * The form: the email address and the button.
      */
     public function definition() {
-        global $USER;
+        global $CFG, $USER;
 
         $mform = $this->_form;
         $mform->setDisableShortforms(true);
@@ -44,7 +44,13 @@ class forgot_password extends \login_forgot_password_form {
         // Hook for plugins to extend the form, as Moodle's form does.
         \core_login_extend_forgot_password_form($mform);
 
-        $purpose = \core\user::edit_map_field_purpose($USER->id, 'email');
+        // The autocomplete purpose of the field: \core\user from Moodle 5.3, user/editlib.php before.
+        if (method_exists(\core\user::class, 'edit_map_field_purpose')) {
+            $purpose = \core\user::edit_map_field_purpose($USER->id, 'email');
+        } else {
+            require_once($CFG->dirroot . '/user/editlib.php');
+            $purpose = user_edit_map_field_purpose($USER->id, 'email');
+        }
         $mform->addElement('text', 'email', get_string('email'), 'maxlength="100" size="30"' . $purpose);
         $mform->setType('email', PARAM_RAW_TRIMMED);
         $mform->addRule('email', get_string('required'), 'required', null, 'client');

@@ -54,6 +54,7 @@ final class redirect_rule_test extends \basic_testcase {
      * @param bool $hassessiontoken
      * @param string $forgottenpasswordurl
      * @param bool $expected
+     * @dataProvider requests_provider
      */
     #[DataProvider('requests_provider')]
     public function test_applies(
