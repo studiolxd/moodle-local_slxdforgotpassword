@@ -24,10 +24,7 @@
  */
 
 // phpcs:disable moodle.Files.RequireLogin.Missing -- Public page: the forgotten password, as Moodle's.
-// From the plugin's folder, or from the web root when the folder is a symbolic link (__DIR__ is then the link's target).
-require((is_file(__DIR__ . '/../../config.php') || empty($_SERVER['DOCUMENT_ROOT']))
-    ? __DIR__ . '/../../config.php'
-    : rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/config.php');
+require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/authlib.php');
 require_once($CFG->dirroot . '/login/lib.php');
 
